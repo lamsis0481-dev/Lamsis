@@ -160,6 +160,17 @@ h1 .en, h2 .en, h3 .en, .crumb .en, .kicker .en, .pager .en {
 
 .note { color: var(--muted); font-size: 13px; }
 
+.equip-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.equip-index .chip { cursor: pointer; }
+.equip-index .en { margin-left: 0.3em; font-size: 0.86em; }
+.callout { border-color: #c9844a; }
+.text-link { color: var(--iron-2); text-decoration: underline; }
+
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
