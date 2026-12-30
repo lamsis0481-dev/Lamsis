@@ -45,7 +45,8 @@ window.STEEL_DATA = {
             "成分：灰分、硫分、挥发分和黏结性被配到目标范围，单种煤的缺点被互相补上。"
           ],
           equipment: [
-            "煤场和配煤槽 Coal Blending Bins：储存并按比例给出各煤种。",
+            "煤场 Coal Yard：分开存放各牌号洗精煤。",
+            "配煤槽 Coal Blending Bins：按比例给出各煤种。",
             "粉碎机 Crusher：控制装炉煤细度。",
             "煤塔 Coal Tower：给焦炉 Coke Oven 留出十几小时用料缓冲。"
           ],
@@ -96,8 +97,8 @@ window.STEEL_DATA = {
             "成分：化学成分基本不变，变化的是粒度和粉末含量。"
           ],
           equipment: [
-            "晾焦台或运焦系统：继续冷却并缓冲。",
-            "筛分设备 Coke Screen：分出冶金焦、焦丁和焦粉。"
+            "晾焦台 Coke Wharf：继续冷却并缓冲。",
+            "焦炭筛 Coke Screen：分出冶金焦、焦丁和焦粉。"
           ],
           temps: []
         },
@@ -112,9 +113,10 @@ window.STEEL_DATA = {
             "成分：焦油、苯、氨、硫化氢被逐级脱除。"
           ],
           equipment: [
-            "上升管和集气管 Collecting Main：用循环氨水急冷荒煤气。",
+            "上升管 Ascension Pipe：把荒煤气引出炭化室。",
+            "集气管 Collecting Main：用循环氨水急冷荒煤气。",
             "初冷器 Primary Cooler、电捕焦油器 Tar Precipitator：继续降温和捕焦油。",
-            "脱硫、脱氨、脱苯装置：完成净化并回收化产。"
+            "化产回收装置 Byproduct Recovery：脱硫、脱氨、脱苯，并回收化工产品。"
           ],
           temps: ["荒煤气离开炭化室约 700℃", "集气管急冷后约 90℃"]
         }
@@ -154,7 +156,7 @@ window.STEEL_DATA = {
             "成分：碱度 Basicity、燃料配比和含铁品位在这一步定下来。"
           ],
           equipment: [
-            "配料仓和电子皮带秤：按比例给料。",
+            "配料仓与皮带秤 Proportioning Bins and Belt Weigher：按比例给料。",
             "一次圆筒混合机 Mixing Drum：混匀并加水。",
             "二次圆筒混合机：制粒 Granulation。"
           ],
@@ -173,7 +175,8 @@ window.STEEL_DATA = {
           equipment: [
             "铺底料装置 Hearth Layer：先铺一层成品小块，保护台车篦条。",
             "布料机：把混合料铺到规定厚度。",
-            "点火炉 Ignition Furnace 和主抽风机：点火，并让空气自上而下穿过料层。",
+            "点火炉 Ignition Furnace：点燃料层表面。",
+            "主抽风机 Main Exhaust Fan：让空气自上而下穿过料层。",
             "带式烧结机 Sinter Strand：台车循环运行，机尾卸矿。"
           ],
           temps: ["点火约 1050–1250℃", "燃烧带约 1300±50℃"]
@@ -232,8 +235,8 @@ window.STEEL_DATA = {
             "成分：膨润土 Bentonite 等黏结剂帮助生球成型，熔剂可调整碱度。"
           ],
           equipment: [
-            "润磨机或磨矿系统：控制精矿细度。",
-            "配料和混合设备：加入黏结剂、熔剂并混匀。"
+            "磨矿系统 Grinding Mill：控制精矿细度。",
+            "配料与混合 Proportioning and Mixing：加入黏结剂、熔剂并混匀。"
           ],
           temps: []
         },
@@ -294,7 +297,6 @@ window.STEEL_DATA = {
       en: "Blast Furnace",
       short: "矿石炼成铁水",
       group: "铁前",
-      layout: "process",
       purpose: "高炉 Blast Furnace 是一座连续的竖炉反应器。炉料从炉顶装入后一直向下走，热风和煤气从下部向上走，铁矿石在下降途中被加热、还原并熔化，最后在炉缸得到铁水 Hot Metal 和炉渣 Slag。",
       images: [
         {
@@ -384,6 +386,91 @@ window.STEEL_DATA = {
         "大型高压高炉多用无料钟炉顶 Bell-less Top，旋转溜槽布料更准。钟式炉顶在中小高炉上仍可见。",
         "并罐无料钟赶料能力强，但容易偏析；串罐布料更匀，赶料能力较弱。",
         "热风炉 Hot Blast Stove 常见内燃式、外燃式和顶燃式。顶燃式结构较紧凑，国内新建高炉使用很多。"
+      ],
+      steps: [
+        {
+          id: "charge",
+          name: "装入炉料",
+          en: "Charging",
+          purpose: "把焦炭、烧结矿、球团矿和熔剂送到炉顶，布成层状料柱。",
+          detail: [
+            "炉顶装入的固体炉料主要是焦炭 Coke、烧结矿 Sinter、球团矿 Pellets 或块矿，以及石灰石等熔剂 Flux。焦炭既是燃料和还原剂，又是料柱骨架。",
+            "炉料按批送到炉顶，经无料钟 Bell-less Top 或钟式炉顶布到炉内。这一步和鼓风、还原同时进行，不是可以单独停下的工序。"
+          ],
+          changes: [
+            "物料：焦炭、矿石和熔剂进入高炉，形成交替料层。",
+            "状态：固体炉料开始缓慢下降。",
+            "成分：入炉品位、碱度和粒度在这里定下来。"
+          ],
+          equipment: [
+            "料车 Skip 或皮带：把炉料送到炉顶。",
+            "无料钟炉顶 Bell-less Top：锁住炉顶压力并布料。",
+            "高炉 Blast Furnace 本体：承接装入的料柱。"
+          ],
+          temps: ["炉顶煤气约 200℃ 量级"]
+        },
+        {
+          id: "blast",
+          name: "鼓风与相向流动",
+          en: "Blast and Counterflow",
+          purpose: "热风从风口鼓入，煤气向上走，炉料向下走。",
+          detail: [
+            "冷风先在热风炉 Hot Blast Stove 里加热，再经热风围管和风口 Tuyere 鼓入炉缸上部。必要时富氧、喷煤。",
+            "炉料靠自身重量缓慢下降。风口前的焦炭不断烧掉，下部腾出空间，上面的料柱才能继续往下走。固体向下，气体向上，加热和还原才能连续进行。"
+          ],
+          changes: [
+            "物料：热风进入炉内，生成高温还原性煤气。",
+            "状态：风口前焦炭燃烧，料柱继续下降。",
+            "成分：二氧化碳再与高温焦炭反应，变成一氧化碳。"
+          ],
+          equipment: [
+            "热风炉 Hot Blast Stove：把冷风加热成热风。",
+            "风口 Tuyere：把热风鼓入炉缸上部。"
+          ],
+          temps: ["热风约 1200–1300℃", "风口回旋区局部约 2000℃ 量级"]
+        },
+        {
+          id: "zones",
+          name: "炉内主要区域",
+          en: "Main Zones",
+          purpose: "炉料下降途中经过块状带、软熔带、滴落带和炉缸。",
+          detail: [
+            "炉身上部是块状带 Lumpy Zone。矿石和焦炭仍是固体，铁氧化物开始被一氧化碳间接还原。",
+            "再往下是软熔带 Cohesive Zone 和滴落带 Dropping Zone。最下部是炉缸 Hearth，铁水沉在下面，炉渣浮在上面。"
+          ],
+          changes: [
+            "物料：固体矿石逐渐变成熔融的渣和铁。",
+            "状态：软熔带透气性变差，煤气改从焦炭夹层穿过。",
+            "成分：铁氧化物按 Fe₂O₃、Fe₃O₄、FeO 再到金属铁的顺序交出氧。"
+          ],
+          equipment: [
+            "高炉 Blast Furnace 本体：炉喉、炉身、炉腰、炉腹和炉缸。",
+            "高炉剖面：对照各区域的位置。"
+          ],
+          temps: ["炉缸高温区约 1400–1600℃"]
+        },
+        {
+          id: "tap",
+          name: "出铁与煤气",
+          en: "Tapping and Top Gas",
+          purpose: "打开铁口放出渣铁，炉顶煤气除尘后回收，再用泥炮堵住铁口。",
+          detail: [
+            "炉缸积到一定程度后打开铁口出铁。铁水和炉渣经撇渣器 Skimmer 分开。铁水送去预处理和炼钢。",
+            "炉顶出来的是高炉煤气。除尘后可作燃料；高压炉顶还可以用余压发电 TRT。出铁之后用泥炮 Mud Gun 堵住铁口。"
+          ],
+          changes: [
+            "物料：铁水、炉渣和高炉煤气离开高炉。",
+            "状态：渣铁分离，铁口随后被堵住。",
+            "成分：磷几乎全部进入铁水，高炉里去不掉。"
+          ],
+          equipment: [
+            "撇渣器 Skimmer：把炉渣和铁水分开。",
+            "鱼雷罐车 Torpedo Car：保温运送铁水。",
+            "泥炮 Mud Gun：出铁后堵住铁口。",
+            "炉顶余压发电 TRT：回收高压炉顶煤气的压力能。"
+          ],
+          temps: ["放出的铁水约 1450–1550℃"]
+        }
       ]
     },
     {
@@ -409,7 +496,8 @@ window.STEEL_DATA = {
             "成分：铁水本身还没明显变化，先去掉会干扰脱硫的渣。"
           ],
           equipment: [
-            "铁水罐、鱼雷罐 Torpedo Ladle 和倾翻装置：承接并转运铁水。",
+            "铁水罐 Hot Metal Ladle、鱼雷罐 Torpedo Ladle：承接并转运铁水。",
+            "倾翻装置 Ladle Tilter：把铁水罐倾到便于扒渣的角度。",
             "扒渣机 Slag Skimmer：除去表面渣。"
           ],
           temps: ["铁水仍约 1450–1550℃ 量级"]
@@ -441,8 +529,8 @@ window.STEEL_DATA = {
             "成分：若渣扒不净，兑入转炉后硫可能回升。"
           ],
           equipment: [
-            "扒渣机：再次除渣。",
-            "兑铁天车和铁水罐：把铁水兑入转炉 BOF。"
+            "扒渣机 Slag Skimmer：再次除渣。",
+            "铁水罐 Hot Metal Ladle 和兑铁天车 Charging Crane：把铁水兑入转炉 BOF。"
           ],
           temps: []
         }
@@ -501,8 +589,8 @@ window.STEEL_DATA = {
           equipment: [
             "氧枪 Oxygen Lance：把高压氧气吹入熔池。",
             "底吹供气元件：复吹时搅拌熔池。",
-            "高位料仓：加入石灰 Lime、白云石等渣料。",
-            "烟道和除尘系统：冷却并净化转炉煤气。"
+            "高位料仓 High-level Bins：加入石灰 Lime、白云石等渣料。",
+            "烟道与除尘 Off-gas Duct and Cleaning：冷却并净化转炉煤气。"
           ],
           temps: ["吹炼终点钢水常到约 1650–1680℃ 量级"]
         },
@@ -575,8 +663,8 @@ window.STEEL_DATA = {
             "成分：废钢质量决定残余元素水平，配料先把碳和合金基础定下来。"
           ],
           equipment: [
-            "料篮 Scrap Bucket 或连续加料装置：装入炉料。",
-            "炉盖旋开机构：打开炉膛装料。"
+            "料篮 Scrap Bucket：装入炉料。",
+            "炉盖旋开机构 Roof Swing：打开炉膛装料。"
           ],
           temps: []
         },
@@ -591,9 +679,9 @@ window.STEEL_DATA = {
             "成分：熔化期以化料为主，硅锰等易氧化元素开始下降。"
           ],
           equipment: [
-            "石墨电极 Graphite Electrode 和电极升降装置：导入大电流并保持弧长。",
-            "变压器、电抗器和短网：把高压电变成低压大电流。",
-            "炉壁烧嘴 Burner 和氧枪：助熔，补充化学热。"
+            "石墨电极 Graphite Electrode：导入大电流并保持弧长。",
+            "电炉变压器 Furnace Transformer：把高压电变成低压大电流。",
+            "炉壁烧嘴 Wall Burner 和氧枪 Oxygen Lance：助熔，补充化学热。"
           ],
           temps: ["电弧局部温度极高，熔清后钢水进入炼钢温度区"]
         },
@@ -608,9 +696,9 @@ window.STEEL_DATA = {
             "成分：碳、磷下降；现代电炉通常不再在炉内做完整还原期。"
           ],
           equipment: [
-            "氧枪和碳枪 Carbon Lance：脱碳并帮助造泡沫渣 Foamy Slag。",
+            "氧枪 Oxygen Lance 和碳枪 Carbon Lance：脱碳并帮助造泡沫渣 Foamy Slag。",
             "炉底透气砖 Porous Plug：底吹搅拌，均匀温度和成分。",
-            "水冷炉壁和炉盖：承受电弧高温。"
+            "水冷炉壁 Water-cooled Panels：承受电弧高温。"
           ],
           temps: ["氧化精炼后期钢水约 1600℃ 以上"]
         },
@@ -676,8 +764,8 @@ window.STEEL_DATA = {
             "成分：整体成分尚未精调，但上下温差和成分差开始缩小。"
           ],
           equipment: [
-            "钢包 Ladle 和钢包车：承接并运送钢水。",
-            "底吹氩系统 Argon Stirring：搅拌钢水。"
+            "钢包 Ladle 和钢包车 Ladle Car：承接并运送钢水。",
+            "底吹氩 Argon Stirring：搅拌钢水。"
           ],
           temps: []
         },
@@ -703,9 +791,9 @@ window.STEEL_DATA = {
             "成分：硫和氧下降，合金进入目标范围。LF 没有真空，脱氢能力弱。"
           ],
           equipment: [
-            "LF 炉盖和电极：电弧加热。",
-            "喂料系统：加入渣料和合金。",
-            "吹氩装置：搅拌并促进夹杂上浮。"
+            "钢包精炼炉 Ladle Furnace：电弧加热。",
+            "喂料系统 Alloy Feeding System：加入渣料和合金。",
+            "底吹氩 Argon Stirring：搅拌并促进夹杂上浮。"
           ],
           temps: ["LF 处理时钢水常在约 1600–1650℃ 量级"]
         },
@@ -748,8 +836,9 @@ window.STEEL_DATA = {
             "成分：达到该钢种的浇注要求。"
           ],
           equipment: [
-            "测温取样装置：确认温度和成分。",
-            "钢包天车：把钢包吊到连铸回转台 Turret。"
+            "测温取样装置 Temperature and Sampling：确认温度和成分。",
+            "钢包 Ladle：把合格钢水送往连铸。",
+            "钢包回转台 Ladle Turret：接收钢包，准备浇注。"
           ],
           temps: ["温度要落到连铸需要的范围，波动不能太大"]
         }
@@ -824,9 +913,9 @@ window.STEEL_DATA = {
             "成分：冷却和搅拌影响中心偏析、疏松和裂纹。"
           ],
           equipment: [
-            "二次冷却 Secondary Cooling 支导装置：喷水或气雾冷却，夹辊防止鼓肚。",
+            "二次冷却 Secondary Cooling：喷水或气雾冷却，夹辊防止鼓肚。",
             "拉矫机 Withdrawal and Straightening Unit：拉坯并矫直。",
-            "电磁搅拌、轻压下：按钢种改善内部质量。"
+            "电磁搅拌 Electromagnetic Stirring：按钢种改善内部质量。"
           ],
           temps: []
         },
@@ -841,8 +930,8 @@ window.STEEL_DATA = {
             "成分：成分已经定型，后面轧钢主要改变形状和组织。"
           ],
           equipment: [
-            "火焰切割机 Torch Cutter 或剪切机：切成定尺。",
-            "出坯辊道：把铸坯送出连铸区。"
+            "火焰切割机 Torch Cutter：切成定尺。",
+            "出坯辊道 Discharge Roller Table：把铸坯送出连铸区。"
           ],
           temps: ["热轧前加热常见约 1150–1250℃，本课不展开轧制"]
         }

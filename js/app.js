@@ -35,6 +35,38 @@
     return items.filter((item) => (item.steps || []).includes(stepId));
   }
 
+  function introOf(img) {
+    const intros = window.STEEL_EQUIPMENT_INTROS || {};
+    return intros[img.id] || img.note || "";
+  }
+
+  function overviewOf(stageId) {
+    const items = equipmentOf(stageId);
+    return items.find((item) => item.overview) || items[0];
+  }
+
+  function overviewFigure(stageId) {
+    const img = overviewOf(stageId);
+    if (!img) return "";
+    const kind = img.kind === "diagram" ? "示意图 Diagram" : "照片 Photo";
+    const source = img.source
+      ? `<a href="${img.source}" target="_blank" rel="noopener noreferrer">来源</a>`
+      : "";
+    return `<section class="panel">
+      <h2>工序总貌</h2>
+      <figure class="equip overview ${img.kind === "diagram" ? "diagram" : ""}" data-equip="${img.en}">
+        <img src="${img.src}" alt="${img.name} ${img.en}" data-equip-img="${img.src}" />
+        <figcaption>
+          <strong>${withEn(img.name, img.en)}</strong>
+          <span class="kind">${kind}</span>
+          <p>${introOf(img)}</p>
+          <small>${img.credit || ""} ${source}</small>
+        </figcaption>
+      </figure>
+      <p class="note">各台设备的图片和简介在下面的分步里，按使用它们的那一步查看。</p>
+    </section>`;
+  }
+
   function gallery(images, heading) {
     if (!images || !images.length) return "";
     const index = images.map((img) =>
@@ -50,7 +82,7 @@
         <figcaption>
           <strong>${withEn(img.name, img.en)}</strong>
           <span class="kind">${kind}</span>
-          <p>${img.note || ""}</p>
+          <p class="intro">${introOf(img)}</p>
           <small>${img.credit || ""} ${source}</small>
         </figcaption>
       </figure>`;
@@ -67,7 +99,7 @@
     return `<section class="panel callout">
       <h2>回转窑在哪里</h2>
       <p>回转窑 Rotary Kiln 用在球团的链箅机—回转窑 Grate-Kiln 路线，负责把预热后的球高温焙烧。烧结用的是带式烧结机抽风烧结，烧结机上没有回转窑。</p>
-      <p><a class="text-link" href="#/stage/pelletizing" data-jump-equip="rotary-kiln">去球团页看回转窑照片</a></p>
+      <p><a class="text-link" href="#/stage/pelletizing/roast" data-jump-equip="rotary-kiln">去球团焙烧步骤看回转窑照片</a></p>
     </section>`;
   }
 
@@ -108,7 +140,7 @@
     app.innerHTML = `
       <section class="hero">
         <h1>从矿石到钢坯，按工序点进去学</h1>
-        <p class="lead">先看长流程和短流程。焦化、烧结、球团、转炉、电炉、精炼和连铸由几道分开的操作组成，点进去再看分步。高炉是一座连续反应器，打开后直接看装料、下降的炉料、上升的煤气、炉内分区、产物和温度。</p>
+        <p class="lead">先看长流程和短流程。每个工序先看一张总貌图，再点进分步。每一步列出这一步用到的设备，每台都有图片和简介。高炉仍是一座连续反应器，分步只是为了把装料、鼓风、炉内区域和出铁分开看。</p>
       </section>
       <section class="route">
         <h2>长流程：${withEn("高炉", "Blast Furnace")}—${withEn("转炉", "BOF")}</h2>
@@ -171,7 +203,7 @@
   function renderStage(stageId) {
     const stage = stageById(stageId);
     if (!stage) return renderMissing();
-    if (stage.layout === "process") return renderProcess(stage);
+    if (stage.layout === "process" && !stage.steps) return renderProcess(stage);
     const flow = stage.steps.map((step, i) => {
       return (i ? `<span class="arrow">→</span>` : "") +
         `<a class="node" href="#/stage/${stage.id}/${step.id}" data-step="${step.id}"><strong>${step.name}</strong><span class="en">${step.en || ""}</span><span>第 ${i + 1} 步</span></a>`;
@@ -191,8 +223,9 @@
         <h1>${withEn(stage.name, stage.en)}</h1>
         <p class="lead">${stage.purpose}</p>
       </section>
+      ${overviewFigure(stage.id)}
       ${kilnNote(stage.id)}
-      ${gallery(equipmentOf(stage.id))}
+      ${stage.process ? `<section class="panel"><h2>一座连续反应器</h2><p>${stage.process.lead}</p></section>` : ""}
       <section class="panel">
         <h2>本工序流程</h2>
         <div class="flow">${flow}</div>
@@ -208,7 +241,7 @@
   function renderStep(stageId, stepId) {
     const stage = stageById(stageId);
     if (!stage) return renderMissing();
-    if (stage.layout === "process" || !stage.steps) return renderProcess(stage);
+    if (!stage.steps) return renderProcess(stage);
     const index = stage.steps.findIndex((s) => s.id === stepId);
     const step = stage.steps[index];
     if (!step) return renderMissing();
@@ -231,6 +264,7 @@
         <p class="lead">${step.purpose}</p>
       </section>
       ${gallery(equipmentOf(stage.id, step.id), "这一步的设备")}
+      ${step.detail ? `<section class="panel"><h2>这一步在讲什么</h2>${step.detail.map((p) => `<p>${p}</p>`).join("")}</section>` : ""}
       <section class="panel">
         <h2>它在流程里的位置</h2>
         <div class="flow">${flow}</div>
