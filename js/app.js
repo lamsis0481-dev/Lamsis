@@ -6,10 +6,6 @@
     return data.stages.find((s) => s.id === id);
   }
 
-  function stepById(stage, stepId) {
-    return stage.steps.find((s) => s.id === stepId);
-  }
-
   function withEn(zh, en) {
     return en ? `${zh} <span class="en">${en}</span>` : zh;
   }
@@ -33,6 +29,29 @@
     </a>`;
   }
 
+  function gallery(images) {
+    if (!images || !images.length) return "";
+    const cards = images.map((img) => {
+      const kind = img.kind === "diagram" ? "示意图 Diagram" : "照片 Photo";
+      const source = img.source
+        ? `<a href="${img.source}" target="_blank" rel="noopener noreferrer">来源</a>`
+        : "";
+      return `<figure class="equip ${img.kind === "diagram" ? "diagram" : ""}" data-equip="${img.en}">
+        <img src="${img.src}" alt="${img.name} ${img.en}" data-equip-img="${img.src}" />
+        <figcaption>
+          <strong>${withEn(img.name, img.en)}</strong>
+          <span class="kind">${kind}</span>
+          <p>${img.note || ""}</p>
+          <small>${img.credit || ""} ${source}</small>
+        </figcaption>
+      </figure>`;
+    }).join("");
+    return `<section class="panel">
+      <h2>关键设备</h2>
+      <div class="gallery">${cards}</div>
+    </section>`;
+  }
+
   function renderHome() {
     const prep = ["coking", "sintering", "pelletizing"].map((id) => node(id, "hot")).join("");
     const afterPrep = ["blast-furnace", "hot-metal", "bof", "refining", "casting"].map((id, i) => {
@@ -52,7 +71,7 @@
     app.innerHTML = `
       <section class="hero">
         <h1>从矿石到钢坯，按工序点进去学</h1>
-        <p class="lead">先看长流程和短流程。点任一工序，再点里面的分步。每一步都写清：流程位置、目的、物料发生了什么变化、用什么设备，以及真正要紧的温度。</p>
+        <p class="lead">先看长流程和短流程。焦化、烧结、球团、转炉、电炉、精炼和连铸由几道分开的操作组成，点进去再看分步。高炉是一座连续反应器，打开后直接看装料、下降的炉料、上升的煤气、炉内分区、产物和温度。</p>
       </section>
       <section class="route">
         <h2>长流程：${withEn("高炉", "Blast Furnace")}—${withEn("转炉", "BOF")}</h2>
@@ -75,9 +94,47 @@
     `;
   }
 
+  function renderProcess(stage) {
+    const process = stage.process;
+    const sections = process.sections.map((section) => `
+      <section class="panel">
+        <h2>${withEn(section.title, section.en)}</h2>
+        ${section.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+      </section>`).join("");
+    const equipment = process.equipment.map((item) => `<li>${item}</li>`).join("");
+    const temps = process.temps.map((t) => `<span class="temp">${t}</span>`).join("");
+    const choices = (stage.choices || []).map((c) => `<li>${c}</li>`).join("");
+
+    app.innerHTML = `
+      <div class="crumb"><a href="#/">总流程</a> / ${withEn(stage.name, stage.en)}</div>
+      <section class="hero">
+        <div class="kicker">${stage.group}</div>
+        <h1>${withEn(stage.name, stage.en)}</h1>
+        <p class="lead">${stage.purpose}</p>
+      </section>
+      ${gallery(stage.images)}
+      <section class="panel">
+        <h2>一座连续反应器</h2>
+        <p>${process.lead}</p>
+      </section>
+      ${sections}
+      <section class="panel">
+        <h2>用什么设备</h2>
+        <ul>${equipment}</ul>
+      </section>
+      <section class="panel">
+        <h2>关键温度</h2>
+        <div class="temps">${temps}</div>
+        <p class="note">只作量级参照，现场以本厂规程为准。</p>
+      </section>
+      ${choices ? `<section class="panel"><h2>常见设备怎么选</h2><ul>${choices}</ul></section>` : ""}
+    `;
+  }
+
   function renderStage(stageId) {
     const stage = stageById(stageId);
     if (!stage) return renderMissing();
+    if (stage.layout === "process") return renderProcess(stage);
     const flow = stage.steps.map((step, i) => {
       return (i ? `<span class="arrow">→</span>` : "") +
         `<a class="node" href="#/stage/${stage.id}/${step.id}" data-step="${step.id}"><strong>${step.name}</strong><span class="en">${step.en || ""}</span><span>第 ${i + 1} 步</span></a>`;
@@ -97,6 +154,7 @@
         <h1>${withEn(stage.name, stage.en)}</h1>
         <p class="lead">${stage.purpose}</p>
       </section>
+      ${gallery(stage.images)}
       <section class="panel">
         <h2>本工序流程</h2>
         <div class="flow">${flow}</div>
@@ -112,6 +170,7 @@
   function renderStep(stageId, stepId) {
     const stage = stageById(stageId);
     if (!stage) return renderMissing();
+    if (stage.layout === "process" || !stage.steps) return renderProcess(stage);
     const index = stage.steps.findIndex((s) => s.id === stepId);
     const step = stage.steps[index];
     if (!step) return renderMissing();
@@ -133,6 +192,7 @@
         <h1>${withEn(step.name, step.en)}</h1>
         <p class="lead">${step.purpose}</p>
       </section>
+      ${gallery(step.images)}
       <section class="panel">
         <h2>它在流程里的位置</h2>
         <div class="flow">${flow}</div>

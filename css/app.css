@@ -160,6 +160,42 @@ h1 .en, h2 .en, h3 .en, .crumb .en, .kicker .en, .pager .en {
 
 .note { color: var(--muted); font-size: 13px; }
 
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.equip {
+  margin: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.equip img {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: contain;
+  background: #efe6d6;
+}
+.equip.diagram img {
+  height: 360px;
+  background: var(--bg);
+}
+.equip figcaption { padding: 12px 14px 14px; }
+.equip figcaption strong { display: block; }
+.equip figcaption .en { margin-left: 0.35em; font-size: 0.86em; }
+.equip .kind {
+  display: inline-block;
+  margin: 6px 0;
+  color: var(--iron-2);
+  font-size: 12px;
+}
+.equip figcaption p { margin: 0 0 8px; color: var(--text); line-height: 1.6; font-size: 14px; }
+.equip figcaption small { color: var(--muted); line-height: 1.5; }
+.equip figcaption a { color: var(--iron-2); text-decoration: underline; }
+
 @media (max-width: 720px) {
   .hero h1 { font-size: 26px; }
   .term { grid-template-columns: 1fr; }

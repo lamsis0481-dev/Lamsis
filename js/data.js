@@ -18,6 +18,17 @@ window.STEEL_DATA = {
       short: "煤炼成焦炭",
       group: "铁前",
       purpose: "把炼焦煤干馏 Carbonization 成高炉用的冶金焦 Metallurgical Coke，同时回收煤气和化工产品。焦炭在高炉 Blast Furnace 里同时做热源、还原剂和料柱骨架。",
+      images: [
+        {
+          src: "img/coke-oven.jpg",
+          name: "焦炉",
+          en: "Coke Oven",
+          kind: "photo",
+          note: "历史焦炉炉组。一排炭化室并排，煤在隔绝空气的炉室里干馏成焦炭。",
+          credit: "照片 Photo：Dr.Ing. Heinrich Hoffmann，Wikimedia Commons，CC BY 3.0。本课使用缩小图。",
+          source: "https://commons.wikimedia.org/wiki/File:Koksofenbatterie_hh.jpg"
+        }
+      ],
       choices: [
         "顶装焦炉 Coke Oven 从炉顶装煤，要求煤的黏结性较好；捣固焦炉把煤饼从机侧推入，可多用弱黏结煤，但装煤烟尘更难治。",
         "湿熄焦 Wet Quenching 喷水降温，设备简单，但红焦热量散失、焦炭水分偏高。干熄焦 CDQ 用惰性气体循环换热并回收蒸汽，焦炭质量更好，投资和系统复杂度更高。"
@@ -116,6 +127,17 @@ window.STEEL_DATA = {
       short: "矿粉烧成块",
       group: "铁前",
       purpose: "把铁矿粉、熔剂、燃料和部分含铁杂料烧结成块，给高炉提供成分稳定、强度和还原性合格的人造富矿烧结矿 Sinter。",
+      images: [
+        {
+          src: "img/sinter-machine.jpg",
+          name: "烧结机",
+          en: "Sinter Machine",
+          kind: "photo",
+          note: "抽风带式烧结机。料层在台车上向前移动，点火后靠抽风把燃烧带向下推进。",
+          credit: "照片 Photo：Vyacheslav Bukharov，Wikimedia Commons，CC BY-SA 4.0。本课使用缩小图。",
+          source: "https://commons.wikimedia.org/wiki/File:ZSMK_sinter_plant.jpg"
+        }
+      ],
       choices: [
         "大中型钢厂主流是抽风带式烧结机 Dwight-Lloyd Sinter Machine：连续、产量大、原料适应性强。环式烧结机只适合小型装置。",
         "冷却常用环冷机 Circular Cooler 或带冷机。冷却方式不改变烧结原理，但决定成品温度和余热能否回收。"
@@ -182,6 +204,17 @@ window.STEEL_DATA = {
       short: "精粉滚成球",
       group: "铁前",
       purpose: "把细磨铁精矿滚成均匀小球并焙烧固结，得到品位高、粒度匀、强度好的球团矿 Pellets。",
+      images: [
+        {
+          src: "img/pellet-plant.jpg",
+          name: "球团厂",
+          en: "Pellet Plant",
+          kind: "photo",
+          note: "球团厂外景。精矿在厂内造球并焙烧，成品球团矿再送往高炉。",
+          credit: "照片 Photo：Vyacheslav Bukharov，Wikimedia Commons，CC BY-SA 4.0。本课使用缩小图。",
+          source: "https://commons.wikimedia.org/wiki/File:Karelsky_okatysh_pelletizing_plant.jpg"
+        }
+      ],
       choices: [
         "竖炉 Shaft Furnace 结构简单，但单机能力小、温度难控，大型高炉上越来越不够用。",
         "链箅机—回转窑 Grate-Kiln 是国内大型球团的主力之一，球在窑内滚动、受热较匀，但操作不当时容易结圈。",
@@ -261,98 +294,96 @@ window.STEEL_DATA = {
       en: "Blast Furnace",
       short: "矿石炼成铁水",
       group: "铁前",
-      purpose: "在高温还原气氛下，把烧结矿、球团矿或块矿炼成铁水 Hot Metal，并把脉石和焦炭灰分造成炉渣 Slag 排出。",
+      layout: "process",
+      purpose: "高炉 Blast Furnace 是一座连续的竖炉反应器。炉料从炉顶装入后一直向下走，热风和煤气从下部向上走，铁矿石在下降途中被加热、还原并熔化，最后在炉缸得到铁水 Hot Metal 和炉渣 Slag。",
+      images: [
+        {
+          src: "img/blast-furnace.jpg",
+          name: "高炉",
+          en: "Blast Furnace",
+          kind: "photo",
+          note: "高炉本体和旁边的热风炉。炉顶上料，炉缸出铁，热风从风口鼓入。",
+          credit: "照片 Photo：SteveShootsPics，Wikimedia Commons，CC BY-SA 4.0。本课使用缩小图。",
+          source: "https://commons.wikimedia.org/wiki/File:Carrie_Blast_Furnace_Pittsburgh.jpg"
+        },
+        {
+          src: "img/hot-blast-stove.jpg",
+          name: "热风炉",
+          en: "Hot Blast Stove",
+          kind: "photo",
+          note: "热风炉把冷风加热后再送入高炉。通常几座轮流：一座送风，其余燃烧蓄热。",
+          credit: "照片 Photo：Dietmar Rabich / Wikimedia Commons / “Duisburg, Landschaftspark Duisburg-Nord, Winderhitzer -- 2025 -- 7368” / CC BY-SA 4.0。本课使用缩小图。",
+          source: "https://commons.wikimedia.org/wiki/File:Duisburg,_Landschaftspark_Duisburg-Nord,_Winderhitzer_--_2025_--_7368.jpg"
+        },
+        {
+          src: "img/blast-furnace-zones.png",
+          name: "高炉剖面",
+          en: "Blast Furnace Zones",
+          kind: "diagram",
+          note: "示意图，标出炉料向下、煤气向上，以及块状带、软熔带、滴落带、风口和炉缸。",
+          credit: "示意图 Diagram：本课绘制，不是现场照片。",
+          source: ""
+        }
+      ],
+      process: {
+        lead: "装料、鼓风、还原、出铁和煤气回收同时发生，不是五道可以单独停下的工序。下面按一座正在生产的高炉，把整个过程讲清楚。",
+        sections: [
+          {
+            title: "装入什么",
+            en: "What Is Charged",
+            paragraphs: [
+              "炉顶装入的固体炉料主要是焦炭 Coke、烧结矿 Sinter、球团矿 Pellets 或块矿，以及石灰石等熔剂 Flux。焦炭既是燃料和还原剂，又是料柱骨架：矿石软熔以后，煤气还要靠焦炭层里的空隙向上走。",
+              "炉料按批送到炉顶，经无料钟 Bell-less Top 或钟式炉顶布到炉内，形成焦炭和矿石交替的层状料柱。入炉品位、碱度 Basicity 和粒度组成，决定后面料柱透气和造渣能不能稳住。"
+            ]
+          },
+          {
+            title: "炉料向下，热风和煤气向上",
+            en: "Burden Down, Blast and Gas Up",
+            paragraphs: [
+              "炉料靠自身重量缓慢下降。风口 Tuyere 前的焦炭不断烧掉，下部腾出空间，上面的料柱才能继续往下走。一座高炉可以连续生产多年，炉料在炉内停留大约几个小时。",
+              "冷风先在热风炉 Hot Blast Stove 里加热，再经热风围管和风口鼓入炉缸上部。必要时富氧、喷煤。热风使焦炭和煤粉燃烧，先生成二氧化碳，二氧化碳再与高温焦炭反应，变成一氧化碳。这股高温还原性煤气穿过料柱向上走，一边把热量交给下降的炉料，一边把铁矿石中的氧夺走。",
+              "所以高炉里同时有两股方向相反的物流：固体和后来熔化的渣铁向下，气体向上。两者相遇，加热和还原才能连续进行。"
+            ]
+          },
+          {
+            title: "炉内主要区域",
+            en: "Main Zones",
+            paragraphs: [
+              "炉身上部是块状带 Lumpy Zone。矿石和焦炭仍是固体，煤气把它们加热，铁氧化物开始被一氧化碳间接还原，大体按 Fe₂O₃、Fe₃O₄、FeO 再到金属铁的顺序交出氧。",
+              "再往下是软熔带 Cohesive Zone。矿石开始软化、熔融，透气性变差，煤气被迫从焦炭夹层里穿过。软熔带的位置和形状，对炉况影响很大。",
+              "软熔带下面是滴落带 Dropping Zone。熔化的渣和铁穿过焦炭层滴下去。这里温度更高，尚未还原完的氧化亚铁会与固体碳发生直接还原。",
+              "风口前是回旋区 Raceway。焦炭和喷吹燃料在这里燃烧、回旋，是全炉温度最高的局部区域。",
+              "最下部是炉缸 Hearth。铁水密度大，沉在下面；炉渣浮在铁水上面。炉缸还要容纳两次出铁之间积下来的渣铁。"
+            ]
+          },
+          {
+            title: "出来什么",
+            en: "What Comes Out",
+            paragraphs: [
+              "炉缸积到一定程度后，打开铁口 Taphole 出铁。铁水和炉渣一起流出，经撇渣器 Skimmer 分开。铁水含碳高，通常还有硅、锰、硫、磷，送去铁水预处理和炼钢。炉渣带走大部分脉石、焦炭灰分和硫，可冲成水渣利用。磷几乎全部进入铁水，高炉里去不掉。",
+              "炉顶出来的是高炉煤气 Top Gas，主要含一氧化碳、二氧化碳和氮气，还带着粉尘。除尘后可作燃料；高压炉顶还可以用余压发电 TRT。出铁之后用泥炮 Mud Gun 堵住铁口，高炉继续生产。"
+            ]
+          }
+        ],
+        equipment: [
+          "高炉 Blast Furnace 本体：炉喉 Throat、炉身 Stack、炉腰 Belly、炉腹 Bosh、炉缸 Hearth。冷却壁保护炉衬。",
+          "上料和炉顶：矿焦槽、料车 Skip 或皮带，以及无料钟或钟式炉顶。",
+          "热风炉 Hot Blast Stove、鼓风机、热风围管和风口 Tuyere：把热风送进炉内。喷煤系统可替代部分焦炭。",
+          "炉前：开口机、泥炮、撇渣器，以及铁水罐或鱼雷罐车 Torpedo Car。",
+          "煤气系统：重力除尘、精除尘，高压炉顶还可配 TRT。"
+        ],
+        temps: [
+          "炉顶煤气约 200℃ 量级",
+          "热风约 1200–1300℃",
+          "炉缸高温区约 1400–1600℃",
+          "风口回旋区局部约 2000℃ 量级",
+          "放出的铁水约 1450–1550℃"
+        ]
+      },
       choices: [
         "大型高压高炉多用无料钟炉顶 Bell-less Top，旋转溜槽布料更准。钟式炉顶在中小高炉上仍可见。",
         "并罐无料钟赶料能力强，但容易偏析；串罐布料更匀，赶料能力较弱。",
         "热风炉 Hot Blast Stove 常见内燃式、外燃式和顶燃式。顶燃式结构较紧凑，国内新建高炉使用很多。"
-      ],
-      steps: [
-        {
-          id: "charge",
-          name: "上料与装料",
-          en: "Charging",
-          purpose: "把焦炭、烧结矿、球团矿等按批送到炉顶，并布到炉内合适位置。",
-          changes: [
-            "物料：分散的炉料变成炉内层状料柱。",
-            "状态：固体炉料开始下降，炉顶保持密封。",
-            "成分：入炉品位、碱度和粒度组成决定后面能不能顺行。"
-          ],
-          equipment: [
-            "矿焦槽、称量和上料皮带或料车 Skip：按批供料。",
-            "无料钟 Bell-less Top 或钟式炉顶：密封并布料。"
-          ],
-          temps: ["炉顶煤气约 200℃ 量级"]
-        },
-        {
-          id: "blast",
-          name: "热风与鼓风",
-          en: "Hot Blast",
-          purpose: "把冷风加热后从风口鼓入炉内，必要时富氧、喷煤，形成高温还原性煤气。",
-          changes: [
-            "物料：冷风变成热风，焦炭和煤粉在风口前燃烧。",
-            "状态：风口前形成回旋区，焦炭在这里被烧掉并让出空间。",
-            "成分：燃烧先生成二氧化碳，再与焦炭反应生成一氧化碳。"
-          ],
-          equipment: [
-            "鼓风机 Blower：提供风量。",
-            "热风炉 Hot Blast Stove：一座送风，其余燃烧蓄热，通常 3–4 座切换。",
-            "热风围管 Bustle Pipe、风口 Tuyere 装置：把热风均匀送入炉缸。",
-            "喷煤系统 PCI：用煤粉替代部分焦炭。"
-          ],
-          temps: ["热风约 1200–1300℃"]
-        },
-        {
-          id: "reduce",
-          name: "炉内还原与熔化",
-          en: "Reduction and Melting",
-          purpose: "炉料下降、煤气上升，铁氧化物被还原，矿石软熔滴落，铁水在炉缸形成。",
-          changes: [
-            "物料：铁矿石变成金属铁，脉石变成炉渣。",
-            "状态：块状区仍是固体；软熔区矿石变软；滴落区渣铁穿过焦层下落。",
-            "成分：铁氧化物按 Fe₂O₃→Fe₃O₄→FeO→Fe 逐步交出氧；铁水渗碳，硫大部分进入炉渣，磷几乎全部进入铁水。"
-          ],
-          equipment: [
-            "高炉 Blast Furnace 本体：炉喉 Throat、炉身 Stack、炉腰 Belly、炉腹 Bosh、炉缸 Hearth 分工完成加热、还原、熔化。",
-            "冷却壁 Stave Cooler 和风口套：保护炉衬，带走热量。"
-          ],
-          temps: ["炉缸高温区约 1400–1600℃", "风口回旋区局部可到约 2000℃ 量级"]
-        },
-        {
-          id: "tap",
-          name: "出铁与渣铁分离",
-          en: "Tapping and Slag Separation",
-          purpose: "定期打开铁口，放出渣铁，并把铁水和炉渣分开。",
-          changes: [
-            "物料：炉缸里的渣铁变成铁水和炉渣两股物流。",
-            "状态：铁水仍是高温液体，炉渣可冲成水渣。",
-            "成分：铁水含碳高，是炼钢原料；炉渣带走大部分硫和脉石。"
-          ],
-          equipment: [
-            "开口机 Tap Hole Drill：打开铁口 Taphole。",
-            "泥炮 Mud Gun：出铁后堵住铁口。",
-            "撇渣器 Skimmer 和摆动流嘴：分离渣铁，把铁水导入铁水罐。",
-            "铁水罐 Hot Metal Ladle 或鱼雷罐车 Torpedo Car：把铁水运往炼钢。"
-          ],
-          temps: ["铁水约 1450–1550℃"]
-        },
-        {
-          id: "gas",
-          name: "煤气净化与回收",
-          en: "Top Gas Cleaning",
-          purpose: "把炉顶煤气除尘后回收利用，高压炉顶还可利用余压发电。",
-          changes: [
-            "物料：含尘炉顶煤气变成可用的高炉煤气。",
-            "状态：煤气温度和含尘量下降。",
-            "成分：一氧化碳、二氧化碳、氮气等仍在，粉尘被除去。"
-          ],
-          equipment: [
-            "重力除尘器 Dust Catcher：先去掉粗颗粒。",
-            "洗涤或干法除尘：进一步净化。",
-            "TRT Top-pressure Recovery Turbine：利用炉顶余压发电。"
-          ],
-          temps: []
-        }
       ]
     },
     {
@@ -424,6 +455,17 @@ window.STEEL_DATA = {
       short: "吹氧炼成钢水",
       group: "炼钢",
       purpose: "以铁水和废钢为原料吹氧，氧化脱除碳、硅、锰、磷，得到温度和成分基本到位的钢水 Molten Steel。热量来自铁水物理热和元素氧化放热。",
+      images: [
+        {
+          src: "img/bof.jpg",
+          name: "转炉",
+          en: "BOF",
+          kind: "photo",
+          note: "一座展出的 LD 转炉，也就是氧气顶吹转炉 BOF。左侧可见托圈和倾动机构，炉体可以倾转装料、出钢。",
+          credit: "照片 Photo：Aciarium，Wikimedia Commons，CC BY 4.0。本课使用缩小图。",
+          source: "https://commons.wikimedia.org/wiki/File:DSC02321_LD_Converter,_voestalpine_Stahl_Donawitz,_2023-08.jpg"
+        }
+      ],
       choices: [
         "现代大型转炉 BOF 主流是顶底复吹 Combined Blowing：顶枪供氧，底吹气体搅拌。纯顶吹设备较简单，但搅拌不足、容易喷溅。",
         "烟气净化常见 OG 湿法和 LT 干法，都是为了降温、除尘，并在合格时回收转炉煤气。"
@@ -506,6 +548,17 @@ window.STEEL_DATA = {
       short: "废钢熔化初炼",
       group: "炼钢",
       purpose: "用电弧热熔化废钢，可配直接还原铁 DRI 或铁水，再吹氧脱碳、造渣脱磷，得到初炼钢水。",
+      images: [
+        {
+          src: "img/eaf.jpg",
+          name: "电弧炉",
+          en: "EAF",
+          kind: "photo",
+          note: "电弧炉正在出钢。炉盖上的石墨电极把电能送进炉内，用电弧热熔化废钢。",
+          credit: "照片 Photo：European Coal and Steel Community，Wikimedia Commons，CC BY-SA 4.0。本课使用缩小图。",
+          source: "https://commons.wikimedia.org/wiki/File:ECSC_Financial_report_1975_Clydesdale_Tube_Works_EAF.jpg"
+        }
+      ],
       choices: [
         "交流电炉 AC EAF 用三根电极，技术成熟，但电弧稳定性较差、有炉壁热点。",
         "直流电炉 DC EAF 用一根顶电极加炉底电极，电弧较稳、电耗较低，炉底电极维护是关键。"
@@ -586,6 +639,26 @@ window.STEEL_DATA = {
       short: "调成分和洁净度",
       group: "炼钢",
       purpose: "把初炼钢水的成分、温度、氧硫、气体和夹杂调到浇注要求。转炉或电炉负责快炼，精炼装置负责炼好。",
+      images: [
+        {
+          src: "img/ladle-furnace.png",
+          name: "钢包精炼炉",
+          en: "Ladle Furnace",
+          kind: "diagram",
+          note: "没有找到合适的自由授权现场照片，所以用示意图标出钢包、炉盖、电极、炉渣、钢水和底吹氩。",
+          credit: "示意图 Diagram：本课绘制，不是现场照片。",
+          source: ""
+        },
+        {
+          src: "img/rh-degasser.png",
+          name: "RH 真空脱气",
+          en: "RH Degasser",
+          kind: "diagram",
+          note: "没有找到合适的自由授权现场照片，所以用示意图标出钢包、上升管、下降管、真空室和提升氩气。",
+          credit: "示意图 Diagram：本课绘制，不是现场照片。",
+          source: ""
+        }
+      ],
       choices: [
         "只上 LF Ladle Furnace：能升温、脱硫、调成分，满足多数普通钢种，但没有真空。",
         "LF + RH：适合大型转炉和快节奏连铸，脱气和深脱碳能力强。",
@@ -613,6 +686,17 @@ window.STEEL_DATA = {
           name: "LF 加热精炼",
           en: "LF Refining",
           purpose: "用电弧补热，造碱性渣脱硫脱氧，并微调合金。",
+          images: [
+            {
+              src: "img/ladle-furnace.png",
+              name: "钢包精炼炉",
+              en: "Ladle Furnace",
+              kind: "diagram",
+              note: "示意图：电极插入钢包，电弧补热，底部吹氩搅拌。",
+              credit: "示意图 Diagram：本课绘制，不是现场照片。",
+              source: ""
+            }
+          ],
           changes: [
             "物料：钢水温度和成分被重新调整。",
             "状态：钢水在还原性或弱氧化气氛下精炼。",
@@ -630,6 +714,17 @@ window.STEEL_DATA = {
           name: "真空脱气",
           en: "Vacuum Degassing",
           purpose: "需要低氢、低碳或高洁净度时，用 RH 或 VD 在真空下继续处理。",
+          images: [
+            {
+              src: "img/rh-degasser.png",
+              name: "RH 真空脱气",
+              en: "RH Degasser",
+              kind: "diagram",
+              note: "示意图：氩气把钢水从上升管提升到真空室，再从下降管回到钢包。",
+              credit: "示意图 Diagram：本课绘制，不是现场照片。",
+              source: ""
+            }
+          ],
           changes: [
             "物料：精炼钢水变成气体和夹杂更低的钢水。",
             "状态：RH 把钢水提升到真空室循环；VD 让整包钢水在真空罐里被氩气搅拌。",
@@ -667,6 +762,17 @@ window.STEEL_DATA = {
       short: "钢水浇成铸坯",
       group: "炼钢",
       purpose: "把合格钢水连续浇成铸坯，直接供给轧钢。轧钢从加热炉开始，本课只点到这里。",
+      images: [
+        {
+          src: "img/continuous-caster.jpg",
+          name: "连铸机",
+          en: "Continuous Caster",
+          kind: "photo",
+          note: "连铸机拉出的红热铸坯。钢水在上方凝固成形，铸坯连续向下、再向前拉出。",
+          credit: "照片 Photo：European Coal and Steel Community，Wikimedia Commons，CC BY-SA 4.0。本课使用缩小图。",
+          source: "https://commons.wikimedia.org/wiki/File:ECSC_Financial_report_1988_Ensidesa_Continuous_casting.jpg"
+        }
+      ],
       choices: [
         "板坯常用直弧形连铸机：上部有垂直段，夹杂较易上浮，又能水平出坯。",
         "方坯、圆坯常用全弧形连铸机：机身低、投资省，但要关心内弧夹杂和弯曲矫直裂纹。",
