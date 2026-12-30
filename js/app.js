@@ -45,22 +45,40 @@
     return items.find((item) => item.overview) || items[0];
   }
 
+  function cardKind(img) {
+    if (img.diagram) return "both";
+    return img.kind === "diagram" ? "diagram" : "photo";
+  }
+
+  function kindLabel(img) {
+    const kind = cardKind(img);
+    if (kind === "both") return "照片 Photo + 示意图 Diagram";
+    if (kind === "diagram") return "示意图 Diagram";
+    return "照片 Photo";
+  }
+
+  function media(img) {
+    const photo = `<img src="${img.src}" alt="${img.name} ${img.en}" data-equip-img="${img.src}" />`;
+    if (!img.diagram) return photo;
+    return `${photo}<img class="function-diagram" src="${img.diagram}" alt="${img.name} ${img.en} 示意图" data-equip-img="${img.diagram}" />`;
+  }
+
   function overviewFigure(stageId) {
     const img = overviewOf(stageId);
     if (!img) return "";
-    const kind = img.kind === "diagram" ? "示意图 Diagram" : "照片 Photo";
     const source = img.source
       ? `<a href="${img.source}" target="_blank" rel="noopener noreferrer">来源</a>`
       : "";
+    const diagramCredit = img.diagram ? " 功能图为示意图 Diagram，本课绘制。" : "";
     return `<section class="panel">
       <h2>工序总貌</h2>
-      <figure class="equip overview ${img.kind === "diagram" ? "diagram" : ""}" data-equip="${img.en}">
-        <img src="${img.src}" alt="${img.name} ${img.en}" data-equip-img="${img.src}" />
+      <figure class="equip overview ${cardKind(img)}" data-equip="${img.en}">
+        ${media(img)}
         <figcaption>
           <strong>${withEn(img.name, img.en)}</strong>
-          <span class="kind">${kind}</span>
+          <span class="kind">${kindLabel(img)}</span>
           <p>${introOf(img)}</p>
-          <small>${img.credit || ""} ${source}</small>
+          <small>${img.credit || ""} ${source}${diagramCredit}</small>
         </figcaption>
       </figure>
       <p class="note">各台设备的图片和简介在下面的分步里，按使用它们的那一步查看。</p>
@@ -73,17 +91,17 @@
       `<button type="button" class="chip" data-jump-equip="${img.id}">${img.name} <span class="en">${img.en}</span></button>`
     ).join("");
     const cards = images.map((img) => {
-      const kind = img.kind === "diagram" ? "示意图 Diagram" : "照片 Photo";
       const source = img.source
         ? `<a href="${img.source}" target="_blank" rel="noopener noreferrer">来源</a>`
         : "";
-      return `<figure class="equip ${img.kind === "diagram" ? "diagram" : ""}" id="equip-${img.id}" data-equip="${img.en}">
-        <img src="${img.src}" alt="${img.name} ${img.en}" data-equip-img="${img.src}" />
+      const diagramCredit = img.diagram ? " 功能图为示意图 Diagram，本课绘制。" : "";
+      return `<figure class="equip ${cardKind(img)}" id="equip-${img.id}" data-equip="${img.en}">
+        ${media(img)}
         <figcaption>
           <strong>${withEn(img.name, img.en)}</strong>
-          <span class="kind">${kind}</span>
+          <span class="kind">${kindLabel(img)}</span>
           <p class="intro">${introOf(img)}</p>
-          <small>${img.credit || ""} ${source}</small>
+          <small>${img.credit || ""} ${source}${diagramCredit}</small>
         </figcaption>
       </figure>`;
     }).join("");

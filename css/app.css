@@ -194,8 +194,18 @@ h1 .en, h2 .en, h3 .en, .crumb .en, .kicker .en, .pager .en {
   height: 360px;
   background: var(--bg);
 }
+.equip.both img {
+  height: 240px;
+}
+.equip.both img.function-diagram {
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
 .equip.overview img {
   height: 420px;
+}
+.equip.overview.both img {
+  height: 320px;
 }
 .equip figcaption p.intro { font-size: 15px; }
 .equip figcaption { padding: 12px 14px 14px; }
