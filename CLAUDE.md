@@ -91,21 +91,15 @@ Lamsis/
 
 ## Running the Project
 
-> **To be documented.** Add commands here once the stack is established:
+This repository currently hosts a static Chinese learning site for steel metallurgy.
 
 ```bash
-# Install dependencies
-# <command>
-
-# Start development server
-# <command>
-
-# Run tests
-# <command>
-
-# Build for production
-# <command>
+# No install step
+python3 -m http.server 8000 --bind 127.0.0.1
+# Open http://127.0.0.1:8000/
 ```
+
+Entry point: `index.html`. Content lives in `js/data.js`, navigation in `js/app.js`.
 
 ---
 
