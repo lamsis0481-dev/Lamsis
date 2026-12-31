@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-label="湖面上的朝阳">
+  <defs>
+    <linearGradient id="sky-warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c56a"/>
+      <stop offset="1" stop-color="#fff1c4"/>
+    </linearGradient>
+    <linearGradient id="sky-dawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0b45a"/>
+      <stop offset="0.55" stop-color="#f8d48a"/>
+      <stop offset="1" stop-color="#fbe8b8"/>
+    </linearGradient>
+    <linearGradient id="sky-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ebce8"/>
+      <stop offset="1" stop-color="#e7f6ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="320" height="400" fill="url(#sky-dawn)"/>
+  <circle cx="160" cy="150" r="40" fill="#ef9d38"/>
+  <path d="M0 210c70-28 130-16 180 6 46 20 90 14 140-10v50H0z" fill="#6a9a62"/>
+  <rect y="250" width="320" height="150" fill="#4f8f9a"/>
+  <ellipse cx="160" cy="268" rx="34" ry="10" fill="#f6d27a" opacity="0.7"/>
+  <ellipse cx="160" cy="292" rx="22" ry="6" fill="#f6d27a" opacity="0.45"/>
+  <path d="M0 250c40 8 80 8 120 0 40-8 80-8 120 0 40 8 60 8 80 0" fill="none" stroke="#d7f0f4" stroke-width="3" opacity="0.5"/>
+
+</svg>

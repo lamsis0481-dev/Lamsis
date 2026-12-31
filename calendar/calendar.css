@@ -1,0 +1,232 @@
+:root {
+  --paper: #f4ead8;
+  --sheet: #fffaf1;
+  --ink: #2b2118;
+  --muted: #7a6756;
+  --line: #e2d3bc;
+  --red: #8f1d1d;
+  --red-deep: #6e1414;
+  --gold: #c9a227;
+  --focus: #8f1d1d;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background:
+    radial-gradient(circle at top, #f7efe0 0, #eadcc4 55%, #e0d0b4 100%);
+  color: var(--ink);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "WenQuanYi Micro Hei", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+body { min-height: 100vh; }
+
+.desk {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 2.4rem;
+}
+
+.mast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 1rem;
+  padding: 0.4rem 0 0.9rem;
+}
+
+.brand {
+  margin: 0;
+  font-size: 1.15rem;
+  letter-spacing: 0.18em;
+  color: var(--red);
+  font-weight: 700;
+}
+
+.year-mark {
+  margin: 0;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+}
+
+.mast-actions {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ghost, .install-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+  color: var(--ink);
+  font: inherit;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+}
+
+.ghost:hover { border-color: var(--red); color: var(--red); }
+
+.ghost:focus-visible, .day-cell:focus-visible, .install-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.status {
+  margin: 0 0 0.9rem;
+  padding: 0.7rem 0.85rem;
+  background: #fff4d8;
+  border: 1px solid #e2c98a;
+  color: #5c4314;
+}
+
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px rgba(80, 48, 20, 0.12);
+}
+
+.date-block {
+  background: linear-gradient(180deg, var(--red) 0, var(--red-deep) 100%);
+  color: #fff8ee;
+  text-align: center;
+  padding: 1.1rem 1rem 1.3rem;
+}
+
+.month-label, .weekday-label, .full-date {
+  margin: 0;
+  letter-spacing: 0.16em;
+}
+
+.month-label { font-size: 1rem; opacity: 0.9; }
+
+.day-number {
+  margin: 0.1rem 0;
+  font-size: clamp(4.6rem, 16vw, 8.4rem);
+  line-height: 0.9;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.weekday-label { font-size: 1.35rem; }
+
+.full-date {
+  margin-top: 0.35rem;
+  font-size: 0.92rem;
+  opacity: 0.86;
+  letter-spacing: 0.08em;
+}
+
+.main-row {
+  display: grid;
+  grid-template-columns: minmax(12rem, 18rem) 1fr;
+  gap: 1.2rem;
+  padding: 1.2rem;
+}
+
+.scene-card {
+  margin: 0;
+  background: #f7efe3;
+  border: 1px solid var(--line);
+}
+
+.scene-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.quote-card {
+  margin: 0;
+  padding: 0.4rem 0.2rem 0.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.quote-kicker {
+  margin: 0 0 0.6rem;
+  color: var(--red);
+  letter-spacing: 0.2em;
+  font-size: 0.88rem;
+}
+
+.quote-text {
+  margin: 0;
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+  font-size: clamp(1.25rem, 2.4vw, 1.85rem);
+  line-height: 1.7;
+}
+
+.quote-card footer { margin-top: 1rem; }
+
+.quote-card cite {
+  font-style: normal;
+  color: var(--muted);
+}
+
+.month-wrap {
+  padding: 0 1.2rem 1.2rem;
+}
+
+.month-head h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.hint {
+  margin: 0.2rem 0 0.7rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.3rem;
+}
+
+.dow, .day-cell, .empty {
+  min-height: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dow {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.day-cell {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.day-cell.is-today { border-color: var(--red); color: var(--red); font-weight: 700; }
+.day-cell.is-selected { background: var(--red); color: #fff8ee; border-color: var(--red); }
+
+.foot {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.foot p { margin: 0.15rem 0; }
+
+.install-btn { margin-top: 0.5rem; }
+
+@media (max-width: 760px) {
+  .main-row { grid-template-columns: 1fr; }
+  .scene-card { max-width: 18rem; margin: 0 auto; }
+  .mast-actions { margin-left: 0; width: 100%; }
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-label="通向高处的晴路">
+  <defs>
+    <linearGradient id="sky-warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c56a"/>
+      <stop offset="1" stop-color="#fff1c4"/>
+    </linearGradient>
+    <linearGradient id="sky-dawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0b45a"/>
+      <stop offset="0.55" stop-color="#f8d48a"/>
+      <stop offset="1" stop-color="#fbe8b8"/>
+    </linearGradient>
+    <linearGradient id="sky-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ebce8"/>
+      <stop offset="1" stop-color="#e7f6ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="320" height="400" fill="url(#sky-blue)"/>
+  <circle cx="230" cy="88" r="36" fill="#f2c14e"/>
+  <path d="M0 240c80-20 150-6 200 16 46 20 80 16 120-4v148H0z" fill="#7eae55"/>
+  <path d="M70 400c20-70 50-120 90-168 28-34 40-70 36-112" fill="none" stroke="#efe0b4" stroke-width="26" stroke-linecap="round"/>
+  <path d="M0 340c70-14 130-4 180 12 50 16 90 10 140-8v56H0z" fill="#4f7d3c"/>
+
+</svg>

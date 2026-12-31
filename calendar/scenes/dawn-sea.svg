@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-label="海平线上的日出">
+  <defs>
+    <linearGradient id="sky-warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c56a"/>
+      <stop offset="1" stop-color="#fff1c4"/>
+    </linearGradient>
+    <linearGradient id="sky-dawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0b45a"/>
+      <stop offset="0.55" stop-color="#f8d48a"/>
+      <stop offset="1" stop-color="#fbe8b8"/>
+    </linearGradient>
+    <linearGradient id="sky-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ebce8"/>
+      <stop offset="1" stop-color="#e7f6ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="320" height="400" fill="url(#sky-dawn)"/>
+  <circle cx="160" cy="168" r="46" fill="#f0a43a"/>
+  <circle cx="160" cy="168" r="72" fill="#f0a43a" opacity="0.2"/>
+  <path d="M58 86c10-10 20-10 30 0" fill="none" stroke="#4a4030" stroke-width="2.4" stroke-linecap="round"/><path d="M104 68c8-8 16-8 24 0" fill="none" stroke="#4a4030" stroke-width="2.2" stroke-linecap="round"/><path d="M214 80c10-10 20-10 30 0" fill="none" stroke="#4a4030" stroke-width="2.4" stroke-linecap="round"/><path d="M248 98c7-7 14-7 21 0" fill="none" stroke="#4a4030" stroke-width="2" stroke-linecap="round"/>
+  <rect y="214" width="320" height="186" fill="#3d7ea0"/>
+  <path d="M0 214c40 10 80 10 120 0 40-10 80-10 120 0 40 10 60 10 80 0v12H0z" fill="#f6d27a" opacity="0.55"/>
+  <path d="M0 250c50 8 90 8 140 0 50-8 90-8 140 0 20 4 30 4 40 0" fill="none" stroke="#d7eef4" stroke-width="3" opacity="0.45"/>
+
+</svg>

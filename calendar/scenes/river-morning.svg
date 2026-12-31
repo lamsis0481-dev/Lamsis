@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-label="清晨的河与太阳">
+  <defs>
+    <linearGradient id="sky-warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c56a"/>
+      <stop offset="1" stop-color="#fff1c4"/>
+    </linearGradient>
+    <linearGradient id="sky-dawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0b45a"/>
+      <stop offset="0.55" stop-color="#f8d48a"/>
+      <stop offset="1" stop-color="#fbe8b8"/>
+    </linearGradient>
+    <linearGradient id="sky-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ebce8"/>
+      <stop offset="1" stop-color="#e7f6ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="320" height="400" fill="url(#sky-warm)"/>
+  <circle cx="96" cy="100" r="40" fill="#efaa3c"/>
+  <circle cx="96" cy="100" r="62" fill="#efaa3c" opacity="0.18"/>
+  <path d="M0 220c80-30 140-10 190 16 46 24 86 16 130-8v172H0z" fill="#6aa56a"/>
+  <path d="M0 268c40 18 70 54 78 132H0z" fill="#4f8f78"/>
+  <path d="M320 250c-36 24-58 70-64 150h64z" fill="#3f7d6a"/>
+  <path d="M78 400c8-70 28-110 70-148 30-28 70-40 110-36" fill="none" stroke="#8ec8d8" stroke-width="28"/>
+  <ellipse cx="150" cy="300" rx="36" ry="8" fill="#ffffff" opacity="0.35"/>
+
+</svg>

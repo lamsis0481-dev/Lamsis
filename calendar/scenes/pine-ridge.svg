@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-label="松岭上的日出">
+  <defs>
+    <linearGradient id="sky-warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c56a"/>
+      <stop offset="1" stop-color="#fff1c4"/>
+    </linearGradient>
+    <linearGradient id="sky-dawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0b45a"/>
+      <stop offset="0.55" stop-color="#f8d48a"/>
+      <stop offset="1" stop-color="#fbe8b8"/>
+    </linearGradient>
+    <linearGradient id="sky-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ebce8"/>
+      <stop offset="1" stop-color="#e7f6ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="320" height="400" fill="url(#sky-dawn)"/>
+  <rect x="157.8" y="16" width="4.4" height="34" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(0 160 108)"/><rect x="157.8" y="34" width="4.4" height="16" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(20 160 108)"/><rect x="157.8" y="16" width="4.4" height="34" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(40 160 108)"/><rect x="157.8" y="34" width="4.4" height="16" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(60 160 108)"/><rect x="157.8" y="16" width="4.4" height="34" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(80 160 108)"/><rect x="157.8" y="34" width="4.4" height="16" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(100 160 108)"/><rect x="157.8" y="16" width="4.4" height="34" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(120 160 108)"/><rect x="157.8" y="34" width="4.4" height="16" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(140 160 108)"/><rect x="157.8" y="16" width="4.4" height="34" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(160 160 108)"/><rect x="157.8" y="34" width="4.4" height="16" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(180 160 108)"/><rect x="157.8" y="16" width="4.4" height="34" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(200 160 108)"/><rect x="157.8" y="34" width="4.4" height="16" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(220 160 108)"/><rect x="157.8" y="16" width="4.4" height="34" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(240 160 108)"/><rect x="157.8" y="34" width="4.4" height="16" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(260 160 108)"/><rect x="157.8" y="16" width="4.4" height="34" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(280 160 108)"/><rect x="157.8" y="34" width="4.4" height="16" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(300 160 108)"/><rect x="157.8" y="16" width="4.4" height="34" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(320 160 108)"/><rect x="157.8" y="34" width="4.4" height="16" rx="2" fill="#f0c46a" opacity="0.55" transform="rotate(340 160 108)"/>
+  <circle cx="160" cy="108" r="42" fill="#ef9d38"/>
+  <path d="M0 270c60-40 120-28 170-8 50 20 100 10 150-16v154H0z" fill="#5d8f58"/>
+  <g transform="translate(48 250) scale(1.1)"><rect x="-3" y="18" width="6" height="22" fill="#6a4a28"/><polygon points="0,-28 16,8 -16,8" fill="#2f5c38"/><polygon points="0,-12 18,22 -18,22" fill="#2f5c38"/></g><g transform="translate(92 268) scale(0.9)"><rect x="-3" y="18" width="6" height="22" fill="#6a4a28"/><polygon points="0,-28 16,8 -16,8" fill="#3a6d42"/><polygon points="0,-12 18,22 -18,22" fill="#3a6d42"/></g><g transform="translate(140 242) scale(1.25)"><rect x="-3" y="18" width="6" height="22" fill="#6a4a28"/><polygon points="0,-28 16,8 -16,8" fill="#274e32"/><polygon points="0,-12 18,22 -18,22" fill="#274e32"/></g><g transform="translate(196 260) scale(1.0)"><rect x="-3" y="18" width="6" height="22" fill="#6a4a28"/><polygon points="0,-28 16,8 -16,8" fill="#345f3a"/><polygon points="0,-12 18,22 -18,22" fill="#345f3a"/></g><g transform="translate(248 248) scale(1.15)"><rect x="-3" y="18" width="6" height="22" fill="#6a4a28"/><polygon points="0,-28 16,8 -16,8" fill="#2c5534"/><polygon points="0,-12 18,22 -18,22" fill="#2c5534"/></g><g transform="translate(292 270) scale(0.85)"><rect x="-3" y="18" width="6" height="22" fill="#6a4a28"/><polygon points="0,-28 16,8 -16,8" fill="#3a6d42"/><polygon points="0,-12 18,22 -18,22" fill="#3a6d42"/></g>
+  <path d="M0 340h320v60H0z" fill="#3d6a3c"/>
+
+</svg>
