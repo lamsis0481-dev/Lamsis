@@ -20,6 +20,7 @@
   let followToday = true;
   let lastTodayKey = "";
   let midnightTimer = null;
+  let honorRequestedDate = true;
 
   function pad(n) {
     return String(n).padStart(2, "0");
@@ -163,7 +164,8 @@
     const today = shanghaiParts(shanghaiNow());
     lastTodayKey = keyOf(today);
     if (!view) {
-      const asked = requestedView();
+      const asked = honorRequestedDate ? requestedView() : null;
+      honorRequestedDate = false;
       if (asked) {
         view = asked;
         followToday = false;
