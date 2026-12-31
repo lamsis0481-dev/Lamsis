@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#8f1d1d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="每日金句">
+  <title>每日金句 · 2027</title>
+  <link rel="icon" href="calendar-favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="calendar.css">
+</head>
+<body>
+  <div class="desk">
+    <header class="mast">
+      <p class="brand">每日金句</p>
+      <p class="year-mark">2027</p>
+      <div class="mast-actions">
+        <button type="button" id="prev-day" class="ghost">上一天</button>
+        <button type="button" id="today-btn" class="ghost">回到今天</button>
+        <button type="button" id="next-day" class="ghost">下一天</button>
+      </div>
+    </header>
+
+    <p id="status" class="status" hidden></p>
+
+    <main class="sheet" id="sheet">
+      <section class="date-block" aria-live="polite">
+        <p id="month-label" class="month-label"></p>
+        <p id="day-number" class="day-number"></p>
+        <p id="weekday-label" class="weekday-label"></p>
+        <p id="full-date" class="full-date"></p>
+      </section>
+
+      <section class="main-row">
+        <figure class="scene-card">
+          <img id="scene" alt="">
+        </figure>
+        <blockquote class="quote-card">
+          <p class="quote-kicker">今日金句</p>
+          <p id="quote-text" class="quote-text"></p>
+          <footer>
+            <cite id="quote-source"></cite>
+          </footer>
+        </blockquote>
+      </section>
+
+      <section class="month-wrap">
+        <div class="month-head">
+          <h2 id="grid-title">本月</h2>
+          <p class="hint">点选日期可查看当天内容。页面开着时，过了午夜会自动换到新的一天。</p>
+        </div>
+        <div id="month-grid" class="month-grid" role="grid" aria-label="当月日历"></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>金句摘自《毛泽东选集》第一至四卷，并标注篇名。配图为本页原创插画，不是照片。</p>
+      <p>日期按北京时间计算。可把本页固定在桌面或浏览器里，每天打开就是当天。</p>
+    </footer>
+  </div>
+  <script src="quotes.js"></script>
+  <script src="calendar.js"></script>
+</body>
+</html>

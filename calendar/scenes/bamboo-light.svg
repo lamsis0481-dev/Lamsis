@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" role="img" aria-label="竹林里透出的阳光">
+  <defs>
+    <linearGradient id="sky-warm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c56a"/>
+      <stop offset="1" stop-color="#fff1c4"/>
+    </linearGradient>
+    <linearGradient id="sky-dawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0b45a"/>
+      <stop offset="0.55" stop-color="#f8d48a"/>
+      <stop offset="1" stop-color="#fbe8b8"/>
+    </linearGradient>
+    <linearGradient id="sky-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ebce8"/>
+      <stop offset="1" stop-color="#e7f6ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="320" height="400" fill="url(#sky-warm)"/>
+  <circle cx="160" cy="110" r="48" fill="#f0c14e" opacity="0.95"/>
+  <circle cx="160" cy="110" r="78" fill="#ffe08a" opacity="0.28"/>
+  <path d="M0 280c70-20 140-8 190 12 50 20 90 12 130-6v114H0z" fill="#6aa34a"/>
+  <rect x="28" y="40" width="10" height="360" rx="4" fill="#2f6a38"/><path d="M33 108c18-10 28-4 34 10" fill="none" stroke="#4f8f42" stroke-width="4"/><path d="M33 168c-18-10-28-4-34 10" fill="none" stroke="#3f7d3a" stroke-width="4"/><rect x="62" y="40" width="10" height="360" rx="4" fill="#2f6a38"/><path d="M67 102c18-10 28-4 34 10" fill="none" stroke="#4f8f42" stroke-width="4"/><path d="M67 142c-18-10-28-4-34 10" fill="none" stroke="#3f7d3a" stroke-width="4"/><rect x="248" y="40" width="10" height="360" rx="4" fill="#2f6a38"/><path d="M253 88c18-10 28-4 34 10" fill="none" stroke="#4f8f42" stroke-width="4"/><path d="M253 148c-18-10-28-4-34 10" fill="none" stroke="#3f7d3a" stroke-width="4"/><rect x="282" y="40" width="10" height="360" rx="4" fill="#2f6a38"/><path d="M287 82c18-10 28-4 34 10" fill="none" stroke="#4f8f42" stroke-width="4"/><path d="M287 152c-18-10-28-4-34 10" fill="none" stroke="#3f7d3a" stroke-width="4"/>
+
+</svg>
